@@ -13,7 +13,7 @@ set(CMAKE_SHARED_LIBRARY_PREFIX "")
 
 set(GODOT_GDEXTENSION_DIR godot-cpp/gdextension/ CACHE STRING "Path to GDExtension interface header directory")
 set(CPP_BINDINGS_PATH godot-cpp/ CACHE STRING "Path to C++ bindings")
-set(GODOT_LIB_PATH custom-godotcpp-build/bin CACHE STRING "Path to the built Godot C++ libraries")
+set(GODOT_LIB_PATH godot-cpp/bin CACHE STRING "Path to the built Godot C++ libraries")
 set(GODOT_GEN_INCLUDE_PATH custom-godotcpp-build/gen/include CACHE STRING "Path to generated Godot includes")
 set(EXAMPLE_DIR ${CMAKE_SOURCE_DIR}/example/ CACHE STRING "Path to example project")
 
@@ -43,7 +43,7 @@ file(GLOB LIBOPENMPT_SOURCES openmpt/libopenmpt/*.cpp)
 file(GLOB_RECURSE OPENMPT_SOURCES openmpt/sounddsp/*.cpp** openmpt/soundlib/*.cpp** openmpt/common/*.cpp**)
 
 # Define the libopenmpt library
-add_library(libopenmpt STATIC
+add_library(libopenmpt SHARED
 	${LIBOPENMPT_SOURCES} ${OPENMPT_SOURCES})
 
 if(CMAKE_BUILD_TYPE MATCHES Debug)
@@ -79,6 +79,8 @@ target_include_directories(${PROJECT_NAME} SYSTEM
 		${CPP_BINDINGS_PATH}/include
 		${GODOT_GEN_INCLUDE_PATH}
 		${GODOT_GDEXTENSION_DIR}
+                ${CMAKE_CURRENT_SOURCE_DIR}/godot-cpp/include
+                ${CMAKE_CURRENT_SOURCE_DIR}/godot-cpp/gen/include
 )
 
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")

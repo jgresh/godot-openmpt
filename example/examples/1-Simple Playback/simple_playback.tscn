@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dhy0aj7k743jx"]
 
-[ext_resource type="AudioStream" uid="uid://cje6373yknfle" path="res://examples/deusesque.xm" id="1_6yod7"]
-[ext_resource type="Script" path="res://examples/1-Simple Playback/simple_playback.gd" id="1_flpse"]
+[ext_resource type="Script" uid="uid://cgjoleo62vux2" path="res://examples/1-Simple Playback/simple_playback.gd" id="1_flpse"]
+[ext_resource type="AudioStream" uid="uid://l8h4hnw7r73p" path="res://examples/lilac.xm" id="2_iocvx"]
 
 [node name="SimplePlayback" type="Control"]
 layout_mode = 3
@@ -50,7 +50,7 @@ layout_mode = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("1_6yod7")
+stream = ExtResource("2_iocvx")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/PlayBtn" to="." method="_on_play_btn_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/PauseBtn" to="." method="_on_pause_btn_pressed"]

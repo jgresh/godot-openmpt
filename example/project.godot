@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Godot-OpenMPT-example"
 run/main_scene="res://examples/1-Simple Playback/simple_playback.tscn"
-config/features=PackedStringArray("4.2", "Mobile")
+config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
 [dotnet]
